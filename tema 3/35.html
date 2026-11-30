@@ -21,6 +21,7 @@ img { max-width: 100%; height: auto; }
 <p id="noteikumi">Spēlē ar vienu roku, iegūsti 50 punktus, dominē.</p>
 <div class="panelis">
   <!-- 2. UZDEVUMS: šeit virs #pogas pievieno <p id="vietu-skaits"></p> -->
+  <p id="vietu-skaits"></p>
   <div id="pogas"></div>
   <p id="atbilde">Izvēlies vietu, nospiežot kādu no pogām.</p>
   <p id="gajieni">Gājieni: 0</p>
@@ -28,8 +29,9 @@ img { max-width: 100%; height: auto; }
 </div>
 <script>
 // === 2. UZDEVUMS — MAINI ŠEIT: ieraksti 5 savas spēles vietas ===
-const vietas = ["Mežs", "Upe", "Pils"];
+const vietas = ["Tuksnesis", "Ala", "Sala", "Kalns", "Pludmale"];
 let gajieni = 0;
+document.getElementById("vietu-skaits").textContent = "Pieejamās vietas: " + vietas.length;
 
 // === 2. UZDEVUMS — PAPILDINI ŠEIT: parādi pieejamo vietu skaitu ar vietas.length ===
 
