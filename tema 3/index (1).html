@@ -20,7 +20,12 @@ img { max-width: 100%; height: auto; }
 </head>
 <body>
 <h1>Hugo spēle</h1>
-<p id="noteikumi">Atrodi dārgumus ne vairāk kā 4 gājienos! Apmeklē vietas un atrodi dārgumus.</p>
+<p id="noteikumi">Atrodi dārgumus ne vairāk kā 4 gājienos! Apmeklē vietas un atrodi dārgumus.
+  - Vietas: 5 ābeles (pogas izveido `for` cikls)
+- Gājienu limits: 4
+- Punkti: 1. gājienā 35, 2. gājienā 25, 3. gājienā 15 (`atlikusie * 10 + 15`)
+- Ja 4 gājienos zelta ābolu neatrod, spēle beidzas ar 0 punktiem.
+</p>
 <div class="panelis">
   <label for="vards">Meklētāja vārds</label>
   <input id="vards" value="Hugo">
@@ -67,20 +72,21 @@ function izveleties(vieta) {
   const atlikusie = gajienuLimits - gajieni;
 
   // === 2. UZDEVUMS — PAPILDINI ŠEIT: pievieno izvēlēto vietu masīvam apmekletas ===
+  apmekletas.push(vieta);
 
   let zina = "";
 
   // === 2. UZDEVUMS — MAINI ŠEIT: punktu formula un trīs iznākumu paziņojumi ===
   if (vieta === dargumuVieta) {
-    punkti = 10;
-    zina = "Uzvara! " + speletajs + " atrada dārgumus vietā: " + vieta + "!";
+    punkti = atlikusie * 10 + 15;;
+    zina = "Uzvara! " + speletajs + " atrada visādus labus dārgumus Hugo spēles vietā: " + vieta + "!";
     beigas = true;
   } else if (gajieni >= gajienuLimits) {
     punkti = 0;
-    zina = "Spēle galā, " + speletajs + "! Gājieni beigušies.";
+    zina = "Spēle galā,tu zaudēji makak " + speletajs + "! Gājieni beigušies.";
     beigas = true;
   } else {
-    zina = "Šeit dārgumu nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
+    zina = "Šeit, Hugo spēlē, dārgumu laikam  nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
   }
 
   document.getElementById("atbilde").textContent = zina;
