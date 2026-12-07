@@ -20,7 +20,7 @@ img { max-width: 100%; height: auto; }
 </head>
 <body>
 <h1>Hugo spēle</h1>
-<p id="noteikumi">Atrodi dārgumus ne vairāk kā 3 gājienos!</p>
+<p id="noteikumi">Atrodi dārgumus ne vairāk kā 4 gājienos! Apmeklē vietas un atrodi dārgumus.</p>
 <div class="panelis">
   <label for="vards">Meklētāja vārds</label>
   <input id="vards" value="Hugo">
@@ -28,7 +28,7 @@ img { max-width: 100%; height: auto; }
   <div id="pogas"></div>
 
   <p id="atbilde">Izvēlies pirmo vietu, kur meklēt.</p>
-  <p id="gajieni">Gājieni: 0 / 3 (atlikuši: 3)</p>
+  <p id="gajieni">Gājieni: 0 / 4 (atlikuši: 4)</p>
   <p id="punkti">Punkti: 0</p>
   <p id="marsruts">Pārbaudītās vietas: vēl nav</p>
   <button class="secondary" onclick="location.reload()">Sākt no jauna</button>
@@ -37,7 +37,7 @@ img { max-width: 100%; height: auto; }
 // === 1. UZDEVUMS — MAINI ŠEIT: 5 savas vietas, mērķa vieta un gājienu limits ===
 const vietas = ["Mežs", "Upe", "Pils", "Kalns", "Pludmale", "Ala", "Tuksnesis", "Okeāns", "Sala", "Lauki"];
 const dargumuVieta = "Kalns";
-const gajienuLimits = 3;
+const gajienuLimits = 4;
 
 // === SPĒLES STĀVOKĻA ATMIŅA ===
 const apmekletas = [];
